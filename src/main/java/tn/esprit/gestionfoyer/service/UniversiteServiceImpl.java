@@ -42,10 +42,43 @@ public class UniversiteServiceImpl implements IUniversiteService{
     }
 
     @Override
-    public Universite assignUniversiteToFoyer(Long universiteId, Long foyerId) {
+    public Universite affecterFoyerAUniversite(Long universiteId, Long foyerId) {
         Foyer foyer = foyerRepository.findById(foyerId).get();
         Universite universite = universiteRepository.findById(universiteId).get();
         universite.setFoyer(foyer);
         return universiteRepository.save(universite);
+    }
+
+    @Override
+    public Universite affecterFoyerAUniversite(Long idFoyer, String nomUniversite) {
+        Foyer foyer = foyerRepository.findById(idFoyer).orElse(null);
+        Universite universite = universiteRepository.findByNomUniversite(nomUniversite);
+        if (universite != null && foyer != null) {
+            foyer.setUniversite(universite);
+            foyerRepository.save(foyer);
+            universite.setFoyer(foyer);
+            return universiteRepository.save(universite);
+        }
+        return universite;
+    }
+
+    @Override
+    public Universite desaffecterFoyerAUniversite(Long universiteId) {
+        Universite universite = universiteRepository.findById(universiteId).orElse(null);
+        if (universite != null) {
+            Foyer foyer = universite.getFoyer();
+            if (foyer != null) {
+                foyer.setUniversite(null);
+                foyerRepository.save(foyer);
+            }
+            universite.setFoyer(null);
+            return universiteRepository.save(universite);
+        }
+        return null;
+    }
+
+    @Override
+    public Universite desaffecterFoyerAUniversite(Long idFoyer, Long idUniversite) {
+        return desaffecterFoyerAUniversite(idUniversite);
     }
 }

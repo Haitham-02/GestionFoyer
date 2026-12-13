@@ -15,6 +15,7 @@ public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String idReservation;
+    private String numReservation;
     @Temporal(TemporalType.DATE)
     private Date anneeUniversitaire;
     private boolean estValide;

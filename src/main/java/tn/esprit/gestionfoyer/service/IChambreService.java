@@ -12,6 +12,7 @@ public interface IChambreService {
     public void removeChambre(Long id);
     public Chambre modifyChambre(Chambre c);
 
-    public Chambre assignChambreToBloc(Long chambreId, Long blocId);
+    public Chambre affecterChambreABloc(Long chambreId, Long blocId);
+    public Chambre desaffecterChambreABloc(Long chambreId);
 
 }

@@ -12,6 +12,9 @@ public interface IUniversiteService {
     public void removeUniversite(Long id);
     public Universite modifyUniversite(Universite c);
 
-    public Universite assignUniversiteToFoyer(Long universiteId, Long foyerId);
+    public Universite affecterFoyerAUniversite(Long universiteId, Long foyerId);
+    public Universite affecterFoyerAUniversite(Long idFoyer, String nomUniversite);
+    public Universite desaffecterFoyerAUniversite(Long universiteId);
+    public Universite desaffecterFoyerAUniversite(Long idFoyer, Long idUniversite);
 
 }

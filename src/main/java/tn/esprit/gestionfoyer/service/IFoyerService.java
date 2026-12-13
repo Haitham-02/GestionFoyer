@@ -12,6 +12,8 @@ public interface IFoyerService {
     public void removeFoyer(Long id);
     public Foyer modifyFoyer(Foyer c);
 
-    public Foyer assignFoyerToUniversite(Long FoyerId, Long universiteId);
+    public Foyer affecterFoyerAUniversite(Long foyerId, Long universiteId);
+    public Foyer desaffecterFoyerAUniversite(Long foyerId);
+    public Foyer ajouterFoyerEtAffecterAUniversite(Foyer foyer, Long idUniversite);
 
 }

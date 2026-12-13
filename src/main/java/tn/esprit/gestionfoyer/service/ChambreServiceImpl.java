@@ -2,12 +2,15 @@ package tn.esprit.gestionfoyer.service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.gestionfoyer.entity.Bloc;
 import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.repository.BlocRepository;
 import tn.esprit.gestionfoyer.repository.ChambreRepository;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @AllArgsConstructor
@@ -42,10 +45,36 @@ public class ChambreServiceImpl implements IChambreService{
     }
 
     @Override
-    public Chambre assignChambreToBloc(Long chambreId, Long blocId) {
+    @Transactional
+    public Chambre affecterChambreABloc(Long chambreId, Long blocId) {
         Bloc bloc = blocRepository.findById(blocId).get();
         Chambre chambre = chambreRepository.findById(chambreId).get();
+        if (chambre.getBloc() != null
+                && Objects.equals(chambre.getBloc().getIdBloc(), bloc.getIdBloc())) {
+            return chambre;
+        }
+        if (bloc.getCapaciteBloc() != null && nbChambres(bloc) >= bloc.getCapaciteBloc()) {
+            throw new IllegalStateException("Bloc " + blocId + " has reached its room capacity.");
+        }
         chambre.setBloc(bloc);
+        if (bloc.getChambres() == null) {
+            bloc.setChambres(new HashSet<>());
+        }
+        bloc.getChambres().add(chambre);
         return chambreRepository.save(chambre);
+    }
+
+    @Override
+    public Chambre desaffecterChambreABloc(Long chambreId) {
+        Chambre chambre = chambreRepository.findById(chambreId).orElse(null);
+        if (chambre != null) {
+            chambre.setBloc(null);
+            return chambreRepository.save(chambre);
+        }
+        return null;
+    }
+
+    private long nbChambres(Bloc bloc) {
+        return bloc.getChambres() == null ? 0 : bloc.getChambres().size();
     }
 }

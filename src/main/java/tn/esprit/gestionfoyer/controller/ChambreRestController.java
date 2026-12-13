@@ -42,10 +42,15 @@ public class ChambreRestController {
         return chambre;
     }
 
-    @PutMapping("/assign-chambre-to-bloc/{chambre-id}/{bloc-id}")
-    public Chambre assignChambreToBloc(
+    @PutMapping("/affecter-chambre-a-bloc/{chambre-id}/{bloc-id}")
+    public Chambre affecterChambreABloc(
             @PathVariable("chambre-id") Long chambreId,
             @PathVariable("bloc-id") Long blocId) {
-        return chambreService.assignChambreToBloc(chambreId, blocId);
+        return chambreService.affecterChambreABloc(chambreId, blocId);
+    }
+
+    @PutMapping("/desaffecter-chambre-a-bloc/{chambre-id}")
+    public Chambre desaffecterChambreABloc(@PathVariable("chambre-id") Long chambreId) {
+        return chambreService.desaffecterChambreABloc(chambreId);
     }
 }

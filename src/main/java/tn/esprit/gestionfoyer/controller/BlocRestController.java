@@ -43,10 +43,29 @@ public class BlocRestController {
         return bloc;
     }
 
-    @PutMapping("/assign-bloc-to-foyer/{bloc-id}/{foyer-id}")
-    public Bloc assignBlocToFoyer(
+    @PutMapping("/affecter-bloc-a-foyer/{bloc-id}/{foyer-id}")
+    public Bloc affecterBlocAFoyer(
             @PathVariable("bloc-id") Long blocId,
             @PathVariable("foyer-id") Long foyerId) {
-        return blocService.assignBlocToFoyer(blocId, foyerId);
+        return blocService.affecterBlocAFoyer(blocId, foyerId);
+    }
+    // http://localhost:8089/tpfoyer/bloc/affecter-chambres-a-bloc/1
+    @PutMapping("/affecter-chambres-a-bloc/{blocId}")
+    public Bloc affecterChambresABloc(
+            @RequestBody List<Long> numChambre,
+            @PathVariable("blocId") Long blocId) {
+        return blocService.affecterChambresABloc(numChambre, blocId);
+    }
+
+    @PutMapping("/desaffecter-bloc-a-foyer/{bloc-id}")
+    public Bloc desaffecterBlocAFoyer(@PathVariable("bloc-id") Long blocId) {
+        return blocService.desaffecterBlocAFoyer(blocId);
+    }
+
+    @PutMapping("/desaffecter-chambres-de-bloc/{blocId}")
+    public Bloc desaffecterChambresDeBloc(
+            @RequestBody List<Long> numChambre,
+            @PathVariable("blocId") Long blocId) {
+        return blocService.desaffecterChambresDeBloc(numChambre, blocId);
     }
 }

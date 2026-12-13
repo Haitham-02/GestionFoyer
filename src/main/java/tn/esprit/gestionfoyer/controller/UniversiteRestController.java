@@ -42,10 +42,30 @@ public class UniversiteRestController {
         return universite;
     }
 
-    @PutMapping("/assign-universite-to-foyer/{universite-id}/{foyer-id}")
-    public Universite assignUniversiteToFoyer(
+    @PutMapping("/affecter-foyer-a-universite/{universite-id}/{foyer-id}")
+    public Universite affecterFoyerAUniversite(
             @PathVariable("universite-id") Long universiteId,
             @PathVariable("foyer-id") Long foyerId) {
-        return universiteService.assignUniversiteToFoyer(universiteId, foyerId);
+        return universiteService.affecterFoyerAUniversite(universiteId, foyerId);
+    }
+
+    @PutMapping("/affecter-foyer-a-universite-nom/{foyer-id}/{nom-universite}")
+    public Universite affecterFoyerAUniversiteNom(
+            @PathVariable("foyer-id") Long foyerId,
+            @PathVariable("nom-universite") String nomUniversite) {
+        return universiteService.affecterFoyerAUniversite(foyerId, nomUniversite);
+    }
+
+    @PutMapping("/desaffecter-foyer-de-universite/{universite-id}")
+    public Universite desaffecterFoyerAUniversite(
+            @PathVariable("universite-id") Long universiteId) {
+        return universiteService.desaffecterFoyerAUniversite(universiteId);
+    }
+
+    @PutMapping("/desaffecter-foyer-a-universite/{foyer-id}/{universite-id}")
+    public Universite desaffecterFoyerAUniversite(
+            @PathVariable("foyer-id") Long foyerId,
+            @PathVariable("universite-id") Long universiteId) {
+        return universiteService.desaffecterFoyerAUniversite(foyerId, universiteId);
     }
 }

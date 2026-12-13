@@ -12,6 +12,11 @@ public interface IBlocService {
     public void removeBloc(Long id);
     public Bloc modifyBloc(Bloc c);
 
-    public Bloc assignBlocToFoyer(Long blocId, Long foyerId);
+    public Bloc affecterBlocAFoyer(Long blocId, Long foyerId);
+    public Bloc desaffecterBlocAFoyer(Long blocId);
+
+    public Bloc affecterChambresABloc(List<Long> numChambre, Long idBloc);
+    public Bloc affecterChambresABloc(List<Long> numChambre, String nomBloc);
+    public Bloc desaffecterChambresDeBloc(List<Long> numChambre, Long idBloc);
 
 }

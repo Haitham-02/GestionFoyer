@@ -42,10 +42,23 @@ public class FoyerRestController {
         return foyer;
     }
 
-    @PutMapping("/assign-foyer-to-universite/{foyer-id}/{universite-id}")
-    public Foyer assignFoyerToUniversite(
+    @PutMapping("/affecter-foyer-a-universite/{foyer-id}/{universite-id}")
+    public Foyer affecterFoyerAUniversite(
             @PathVariable("foyer-id") Long foyerId,
             @PathVariable("universite-id") Long universiteId) {
-        return foyerService.assignFoyerToUniversite(foyerId, universiteId);
+        return foyerService.affecterFoyerAUniversite(foyerId, universiteId);
+    }
+
+    @PutMapping("/desaffecter-foyer-a-universite/{foyer-id}")
+    public Foyer desaffecterFoyerAUniversite(@PathVariable("foyer-id") Long foyerId) {
+        return foyerService.desaffecterFoyerAUniversite(foyerId);
+    }
+
+    // http://localhost:8089/tpfoyer/foyer/ajouter-foyer-et-affecter-a-universite/1
+    @PostMapping("/ajouter-foyer-et-affecter-a-universite/{idUniversite}")
+    public Foyer ajouterFoyerEtAffecterAUniversite(
+            @RequestBody Foyer foyer,
+            @PathVariable("idUniversite") Long idUniversite) {
+        return foyerService.ajouterFoyerEtAffecterAUniversite(foyer, idUniversite);
     }
 }
