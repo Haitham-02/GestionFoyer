@@ -15,6 +15,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, String
     long countByChambre_IdChambreAndAnneeUniversitaireAndEstValideTrue(
             Long idChambre, Date anneeUniversitaire);
 
+    List<Reservation> findDistinctByEtudiants_Cin(Long cin);
+
     List<Reservation> findByEtudiants_CinAndEstValideTrueOrderByAnneeUniversitaireDesc(Long cin);
 
     @Query("select r from Reservation r join r.chambre c join c.bloc b join b.foyer f join f.universite u " +

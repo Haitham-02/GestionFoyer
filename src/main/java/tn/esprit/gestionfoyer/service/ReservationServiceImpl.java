@@ -5,10 +5,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import tn.esprit.gestionfoyer.dto.ReservationResponseDto;
 import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.entity.Etudiant;
 import tn.esprit.gestionfoyer.entity.Reservation;
 import tn.esprit.gestionfoyer.entity.TypeChambre;
+import tn.esprit.gestionfoyer.mapper.ReservationMapper;
 import tn.esprit.gestionfoyer.repository.ChambreRepository;
 import tn.esprit.gestionfoyer.repository.EtudiantRepository;
 import tn.esprit.gestionfoyer.repository.ReservationRepository;
@@ -28,10 +30,20 @@ public class ReservationServiceImpl implements IReservationService {
     ReservationRepository reservationRepository;
     EtudiantRepository etudiantRepository;
     ChambreRepository chambreRepository;
+    ReservationMapper reservationMapper;
 
     @Override
-    public List<Reservation> retrieveAllReservations() {
-        return reservationRepository.findAll();
+    public List<ReservationResponseDto> retrieveAllReservations() {
+        return reservationRepository.findAll().stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
+    public List<ReservationResponseDto> retrieveReservationsByStudentCin(Long cinEtudiant) {
+        return reservationRepository.findDistinctByEtudiants_Cin(cinEtudiant).stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
     }
 
     @Override

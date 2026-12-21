@@ -3,9 +3,11 @@ package tn.esprit.gestionfoyer.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.format.annotation.DateTimeFormat;
+import tn.esprit.gestionfoyer.dto.ReservationResponseDto;
 import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.entity.Reservation;
 import tn.esprit.gestionfoyer.entity.TypeChambre;
+import tn.esprit.gestionfoyer.mapper.ReservationMapper;
 import tn.esprit.gestionfoyer.service.IReservationService;
 
 import java.util.Date;
@@ -13,86 +15,89 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-@RequestMapping("/reservation")
 public class ReservationRestController {
-    IReservationService reservationService;
-    // http://localhost:8089/tpfoyer/reservation/retrieve-all-reservations
-    @GetMapping("/retrieve-all-reservations")
-    public List<Reservation> getReservations() {
-        List<Reservation> listReservations = reservationService.retrieveAllReservations();
-        return listReservations;
+    private final IReservationService reservationService;
+    private final ReservationMapper reservationMapper;
+    @GetMapping({"/retrieve-all-reservations", "/reservation/retrieve-all-reservations"})
+    public List<ReservationResponseDto> getReservations() {
+        return reservationService.retrieveAllReservations();
     }
-    // http://localhost:8089/tpfoyer/reservation/retrieve-reservation/8
-    @GetMapping("/retrieve-reservation/{reservation-id}")
-    public Reservation retrieveReservation(@PathVariable("reservation-id") String resId) {
-        Reservation reservation = reservationService.retrieveReservation(resId);
-        return reservation;
+    @GetMapping("/reservations/etudiant/{cinEtudiant}")
+    public List<ReservationResponseDto> getReservationsByStudentCin(@PathVariable Long cinEtudiant) {
+        return reservationService.retrieveReservationsByStudentCin(cinEtudiant);
     }
-    // http://localhost:8089/tpfoyer/reservation/add-reservation
-    @PostMapping("/add-reservation")
-    public Reservation addReservation(@RequestBody Reservation c) {
-        Reservation reservation = reservationService.addReservation(c);
-        return reservation;
+
+    @GetMapping("/reservation/retrieve-reservation/{reservation-id}")
+    public ReservationResponseDto retrieveReservation(@PathVariable("reservation-id") String resId) {
+        return reservationMapper.toResponseDto(reservationService.retrieveReservation(resId));
     }
-    // http://localhost:8089/tpfoyer/reservation/remove-reservation/{reservation-id}
-    @DeleteMapping("/remove-reservation/{reservation-id}")
+    @PostMapping("/reservation/add-reservation")
+    public ReservationResponseDto addReservation(@RequestBody Reservation c) {
+        return reservationMapper.toResponseDto(reservationService.addReservation(c));
+    }
+    @DeleteMapping("/reservation/remove-reservation/{reservation-id}")
     public void removeReservation(@PathVariable("reservation-id") String resId) {
         reservationService.removeReservation(resId);
     }
-    // http://localhost:8089/tpfoyer/reservation/modify-reservation
-    @PutMapping("/modify-reservation")
-    public Reservation modifyReservation(@RequestBody Reservation c) {
-        Reservation reservation = reservationService.modifyReservation(c);
-        return reservation;
+    @PutMapping("/reservation/modify-reservation")
+    public ReservationResponseDto modifyReservation(@RequestBody Reservation c) {
+        return reservationMapper.toResponseDto(reservationService.modifyReservation(c));
     }
 
-    @PutMapping("/affecter-etudiant-a-reservation/{reservation-id}/{etudiant-id}")
-    public Reservation affecterEtudiantAReservation(
+    @PutMapping("/reservation/affecter-etudiant-a-reservation/{reservation-id}/{etudiant-id}")
+    public ReservationResponseDto affecterEtudiantAReservation(
             @PathVariable("reservation-id") String reservationId,
             @PathVariable("etudiant-id") Long etudiantId) {
-        return reservationService.affecterEtudiantAReservation(reservationId, etudiantId);
+        return reservationMapper.toResponseDto(
+                reservationService.affecterEtudiantAReservation(reservationId, etudiantId));
     }
 
-    @PutMapping("/affecter-reservation-a-chambre/{reservation-id}/{chambre-id}")
-    public Reservation affecterReservationAChambre(
+    @PutMapping("/reservation/affecter-reservation-a-chambre/{reservation-id}/{chambre-id}")
+    public ReservationResponseDto affecterReservationAChambre(
             @PathVariable("reservation-id") String reservationId,
             @PathVariable("chambre-id") Long chambreId) {
-        return reservationService.affecterReservationAChambre(reservationId, chambreId);
+        return reservationMapper.toResponseDto(
+                reservationService.affecterReservationAChambre(reservationId, chambreId));
     }
 
-    @PutMapping("/desaffecter-etudiant-de-reservation/{reservation-id}/{etudiant-id}")
-    public Reservation desaffecterEtudiantDeReservation(
+    @PutMapping("/reservation/desaffecter-etudiant-de-reservation/{reservation-id}/{etudiant-id}")
+    public ReservationResponseDto desaffecterEtudiantDeReservation(
             @PathVariable("reservation-id") String reservationId,
             @PathVariable("etudiant-id") Long etudiantId) {
-        return reservationService.desaffecterEtudiantDeReservation(reservationId, etudiantId);
+        return reservationMapper.toResponseDto(
+                reservationService.desaffecterEtudiantDeReservation(reservationId, etudiantId));
     }
 
-    @PutMapping("/desaffecter-reservation-de-chambre/{reservation-id}")
-    public Reservation desaffecterReservationDeChambre(
+    @PutMapping("/reservation/desaffecter-reservation-de-chambre/{reservation-id}")
+    public ReservationResponseDto desaffecterReservationDeChambre(
             @PathVariable("reservation-id") String reservationId) {
-        return reservationService.desaffecterReservationDeChambre(reservationId);
+        return reservationMapper.toResponseDto(
+                reservationService.desaffecterReservationDeChambre(reservationId));
     }
 
-    @PostMapping("/ajouter-reservation/{idBloc}/{cinEtudiant}")
-    public Reservation ajouterReservation(
+    @PostMapping("/reservation/ajouter-reservation/{idBloc}/{cinEtudiant}")
+    public ReservationResponseDto ajouterReservation(
             @PathVariable Long idBloc, @PathVariable Long cinEtudiant) {
-        return reservationService.ajouterReservation(idBloc, cinEtudiant);
+        return reservationMapper.toResponseDto(reservationService.ajouterReservation(idBloc, cinEtudiant));
     }
 
-    @PutMapping("/annuler-reservation/{cinEtudiant}")
-    public Reservation annulerReservation(@PathVariable Long cinEtudiant) {
-        return reservationService.annulerReservation(cinEtudiant);
+    @PutMapping("/reservation/annuler-reservation/{cinEtudiant}")
+    public ReservationResponseDto annulerReservation(@PathVariable Long cinEtudiant) {
+        return reservationMapper.toResponseDto(reservationService.annulerReservation(cinEtudiant));
     }
 
-    @GetMapping("/reservations-par-annee-universitaire-et-universite")
-    public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(
+    @GetMapping("/reservation/reservations-par-annee-universitaire-et-universite")
+    public List<ReservationResponseDto> getReservationParAnneeUniversitaireEtNomUniversite(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) Date anneeUniversite,
             @RequestParam String nomUniversite) {
         return reservationService.getReservationParAnneeUniversitaireEtNomUniversite(
-                anneeUniversite, nomUniversite);
+                        anneeUniversite, nomUniversite)
+                .stream()
+                .map(reservationMapper::toResponseDto)
+                .toList();
     }
 
-    @GetMapping("/chambres-non-reservees-par-universite-et-type")
+    @GetMapping("/reservation/chambres-non-reservees-par-universite-et-type")
     public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(
             @RequestParam String nomUniversite, @RequestParam TypeChambre type) {
         return reservationService.getChambresNonReserveParNomUniversiteEtTypeChambre(nomUniversite, type);

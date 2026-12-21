@@ -2,11 +2,13 @@ package tn.esprit.gestionfoyer.service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
+import tn.esprit.gestionfoyer.dto.ReservationResponseDto;
 import tn.esprit.gestionfoyer.entity.Bloc;
 import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.entity.Etudiant;
 import tn.esprit.gestionfoyer.entity.Reservation;
 import tn.esprit.gestionfoyer.entity.TypeChambre;
+import tn.esprit.gestionfoyer.mapper.ReservationMapper;
 import tn.esprit.gestionfoyer.repository.ChambreRepository;
 import tn.esprit.gestionfoyer.repository.EtudiantRepository;
 import tn.esprit.gestionfoyer.repository.ReservationRepository;
@@ -34,8 +36,34 @@ class ReservationServiceImplTest {
     private final ReservationRepository reservationRepository = mock(ReservationRepository.class);
     private final EtudiantRepository etudiantRepository = mock(EtudiantRepository.class);
     private final ChambreRepository chambreRepository = mock(ChambreRepository.class);
+    private final ReservationMapper reservationMapper = mock(ReservationMapper.class);
     private final ReservationServiceImpl service =
-            new ReservationServiceImpl(reservationRepository, etudiantRepository, chambreRepository);
+            new ReservationServiceImpl(reservationRepository, etudiantRepository, chambreRepository, reservationMapper);
+
+    @Test
+    void retrieveAllReservationsMapsReservationsToResponseDtos() {
+        Reservation reservation = new Reservation();
+        ReservationResponseDto response = new ReservationResponseDto(
+                "reservation-id", new Date(0), true, 101L, TypeChambre.SIMPLE, "Bloc A", List.of("Nom Prenom"));
+        when(reservationRepository.findAll()).thenReturn(List.of(reservation));
+        when(reservationMapper.toResponseDto(reservation)).thenReturn(response);
+
+        assertEquals(List.of(response), service.retrieveAllReservations());
+        verify(reservationMapper).toResponseDto(reservation);
+    }
+
+    @Test
+    void retrieveReservationsByStudentCinMapsMatchingReservationsToResponseDtos() {
+        Reservation reservation = new Reservation();
+        ReservationResponseDto response = new ReservationResponseDto(
+                "reservation-id", new Date(0), true, 101L, TypeChambre.SIMPLE, "Bloc A", List.of("Nom Prenom"));
+        when(reservationRepository.findDistinctByEtudiants_Cin(12345678L)).thenReturn(List.of(reservation));
+        when(reservationMapper.toResponseDto(reservation)).thenReturn(response);
+
+        assertEquals(List.of(response), service.retrieveReservationsByStudentCin(12345678L));
+        verify(reservationRepository).findDistinctByEtudiants_Cin(12345678L);
+        verify(reservationMapper).toResponseDto(reservation);
+    }
 
     @Test
     void affecterReservationAChambreAllowsCapacityForAnotherAcademicYear() {

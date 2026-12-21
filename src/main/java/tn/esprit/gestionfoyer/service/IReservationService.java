@@ -1,5 +1,6 @@
 package tn.esprit.gestionfoyer.service;
 
+import tn.esprit.gestionfoyer.dto.ReservationResponseDto;
 import tn.esprit.gestionfoyer.entity.Reservation;
 import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.entity.TypeChambre;
@@ -9,7 +10,8 @@ import java.util.List;
 
 public interface IReservationService {
 
-    public List<Reservation> retrieveAllReservations();
+    public List<ReservationResponseDto> retrieveAllReservations();
+    List<ReservationResponseDto> retrieveReservationsByStudentCin(Long cinEtudiant);
     public Reservation retrieveReservation(String id);
     public Reservation addReservation(Reservation c);
     public void removeReservation(String id);
